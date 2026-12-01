@@ -1,0 +1,254 @@
+
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}Nouveau Département | EduTrack{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <style>
+        .departement-page {
+            max-width: 1050px;
+            margin: 25px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            font-weight: 750;
+            color: #17324f;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #7b8794;
+            margin: 0;
+        }
+
+        .department-card {
+            background: #fff;
+            border: 1px solid #e9edf2;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(23, 50, 79, .06);
+            overflow: hidden;
+        }
+
+        .department-card-header {
+            padding: 24px 30px;
+            background: linear-gradient(120deg, #17324f, #285b80);
+            color: white;
+        }
+
+        .department-card-header h5 {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .department-card-header p {
+            margin: 0;
+            color: #d5e4ef;
+            font-size: 14px;
+        }
+
+        .department-card-body {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #17324f;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .department-card .form-label {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+        }
+
+        .department-card .form-control {
+            border: 1px solid #dce3eb;
+            border-radius: 9px;
+            padding: 11px 13px;
+            min-height: 46px;
+        }
+
+        .department-card textarea.form-control {
+            min-height: 140px;
+        }
+
+        .department-card .form-control:focus {
+            border-color: #2c648c;
+            box-shadow: 0 0 0 3px rgba(44, 100, 140, .12);
+        }
+
+        .form-hint {
+            color: #8995a1;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .form-actions {
+            border-top: 1px solid #edf0f3;
+            padding-top: 22px;
+            margin-top: 28px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-create {
+            background: #159a91;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 22px;
+            font-weight: 600;
+        }
+
+        .btn-create:hover {
+            background: #117d76;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f1f4f7;
+            color: #526273;
+            border-radius: 9px;
+            padding: 11px 20px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            background: #e4eaf0;
+            color: #17324f;
+        }
+
+        @media (max-width: 600px) {
+            .department-card-body {
+                padding: 20px;
+            }
+
+            .department-card-header {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+<div class="departement-page">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+        <div>
+            <h1>
+                <i class="bi bi-building-add me-2"></i>
+                Nouveau Département
+            </h1>
+            <p>Ajoutez un nouveau département à votre établissement.</p>
+        </div>
+
+        <a href="{{ path('app_departement_index') }}"
+           class="btn btn-outline-secondary rounded-3">
+            <i class="bi bi-arrow-left me-1"></i>
+            Retour
+        </a>
+    </div>
+
+    <!-- Department form card -->
+    <div class="department-card">
+
+        <div class="department-card-header">
+            <h5>
+                <i class="bi bi-plus-circle me-2"></i>
+                Informations du département
+            </h5>
+            <p>Renseignez les informations nécessaires pour créer un département.</p>
+        </div>
+
+        <div class="department-card-body">
+
+            {{ form_start(form) }}
+
+                <h6 class="section-title">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Informations générales
+                </h6>
+
+                <div class="row g-4">
+
+                    <!-- Department name -->
+                    <div class="col-12">
+                        {{ form_row(form.nom, {
+                            label: 'Nom du département',
+                            attr: {
+                                placeholder: 'Ex : Informatique, Gestion, Électronique...'
+                            }
+                        }) }}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        {{ form_row(form.description, {
+                            label: 'Description',
+                            attr: {
+                                placeholder: 'Décrivez les missions, les spécialités et les objectifs du département...',
+                                rows: 5
+                            }
+                        }) }}
+                    </div>
+
+                    <!-- Creation date -->
+                    <div class="col-md-6">
+                        {{ form_row(form.createdAt, {
+                            label: 'Date de création',
+                            attr: {
+                                class: 'form-control'
+                            }
+                        }) }}
+                        <div class="form-hint">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            Date d'enregistrement du département.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+
+                    <a href="{{ path('app_departement_index') }}"
+                       class="btn-cancel">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-create">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Créer le département
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

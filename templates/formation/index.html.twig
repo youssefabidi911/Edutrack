@@ -1,0 +1,73 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Formations - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-mortarboard me-2"></i>Gestion des formations</h1>
+            <p class="listing-subtitle">Consultez et gérez les formations proposées par l'établissement.</p>
+        </div>
+        <a href="{{ path('app_formation_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Ajouter une formation
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des formations</div>
+            <div class="listing-stat-number">{{ formations|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des formations</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher une formation..."
+                       data-table="formationTable" data-empty="formationNoResults">
+            </div>
+        </div>
+
+        {% if formations is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr><th>ID</th><th>Nom</th><th>Description</th><th>Niveau</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="formationTable">
+                    {% for formation in formations %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ formation.id }}</td>
+                        <td class="fw-semibold">{{ formation.nom }}</td>
+                        <td>{{ formation.description|default('—') }}</td>
+                        <td><span class="listing-badge">{{ formation.niveau }}</span></td>
+                        <td>
+                            <a href="{{ path('app_formation_show', {'id': formation.id}) }}"
+                               class="listing-action listing-view" title="Consulter"><i class="bi bi-eye"></i></a>
+                            <a href="{{ path('app_formation_edit', {'id': formation.id}) }}"
+                               class="listing-action listing-edit" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="formationNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-mortarboard"></i><h5>Aucune formation enregistrée</h5>
+            <p>Ajoutez votre première formation.</p>
+            <a href="{{ path('app_formation_new') }}" class="listing-add-btn d-inline-block mt-2">Ajouter une formation</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

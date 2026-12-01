@@ -1,0 +1,342 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un étudiant - EduTrack{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .student-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding-bottom: 40px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .page-title {
+        color: #17324f;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .breadcrumb-text {
+        color: #8291a3;
+        margin: 0;
+    }
+
+    .back-button {
+        border-radius: 9px;
+        padding: 10px 17px;
+        font-weight: 500;
+    }
+
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        border: 1px solid #e9eef3;
+        box-shadow: 0 5px 20px rgba(23, 50, 79, .06);
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .form-card-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #edf0f4;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .section-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 11px;
+        background: #e9f5f5;
+        color: #159a91;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 21px;
+    }
+
+    .form-card-header h5 {
+        color: #17324f;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .form-card-header small {
+        color: #8a97a6;
+    }
+
+    .form-card-body {
+        padding: 25px;
+    }
+
+    .form-card .form-label {
+        color: #34495e;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-card .form-control,
+    .form-card .form-select {
+        min-height: 45px;
+        border: 1px solid #dce4eb;
+        border-radius: 8px;
+        padding: 10px 13px;
+        font-size: 14px;
+        box-shadow: none;
+    }
+
+    .form-card textarea.form-control {
+        min-height: 100px;
+    }
+
+    .form-card .form-control:focus,
+    .form-card .form-select:focus {
+        border-color: #159a91;
+        box-shadow: 0 0 0 3px rgba(21, 154, 145, .10);
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 20px 25px;
+        border-top: 1px solid #edf0f4;
+        background: #fafbfd;
+    }
+
+    .btn-save {
+        background: #159a91;
+        border: none;
+        color: white;
+        padding: 11px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-save:hover {
+        background: #117c75;
+        color: white;
+    }
+
+    .required-note {
+        font-size: 12px;
+        color: #8996a5;
+    }
+
+    @media (max-width: 576px) {
+        .form-card-body {
+            padding: 18px;
+        }
+
+        .form-actions {
+            padding: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="student-page">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">
+                <i class="bi bi-person-plus me-2"></i>
+                Ajouter un étudiant
+            </h1>
+
+            <p class="breadcrumb-text">
+                Dashboard / Étudiants / Ajouter
+            </p>
+        </div>
+
+        <a href="{{ path('app_etudiant_index') }}"
+           class="btn btn-outline-secondary back-button">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour à la liste
+        </a>
+    </div>
+
+    {{ form_start(form) }}
+
+    {% if not form.vars.valid %}
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Veuillez vérifier les informations saisies.
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
+
+    {# Personal information #}
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div class="section-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+
+            <div>
+                <h5>Informations personnelles</h5>
+                <small>Identité et coordonnées de l'étudiant</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    {{ form_row(form.matricule, {
+                        label: 'Matricule',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Ex : ETU2026001'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.email, {
+                        label: 'Adresse e-mail',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'etudiant@email.com'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.nom, {
+                        label: 'Nom',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Nom de famille'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.prenom, {
+                        label: 'Prénom',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Prénom'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.telephone, {
+                        label: 'Téléphone',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Ex : 20123456'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.dateNaissance, {
+                        label: 'Date de naissance',
+                        attr: {
+                            class: 'form-control'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_row(form.adresse, {
+                        label: 'Adresse',
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Adresse complète de l’étudiant',
+                            rows: 3
+                        }
+                    }) }}
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    {# Academic information #}
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div class="section-icon">
+                <i class="bi bi-mortarboard"></i>
+            </div>
+
+            <div>
+                <h5>Informations académiques</h5>
+                <small>Formation et inscription universitaire</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    {{ form_row(form.formation, {
+                        label: 'Formation',
+                        attr: {
+                            class: 'form-select'
+                        }
+                    }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(form.dateInscri, {
+                        label: "Date d'inscription",
+                        attr: {
+                            class: 'form-control'
+                        }
+                    }) }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ path('app_etudiant_index') }}"
+               class="btn btn-outline-secondary px-4">
+                Annuler
+            </a>
+
+            <button type="submit" class="btn btn-save">
+                <i class="bi bi-check-circle me-2"></i>
+                Enregistrer l'étudiant
+            </button>
+
+        </div>
+
+    </div>
+
+    {{ form_end(form) }}
+
+    <p class="required-note">
+        <i class="bi bi-info-circle me-1"></i>
+        Les champs obligatoires doivent être remplis avant l'enregistrement.
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Matières - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-book me-2"></i>Gestion des matières</h1>
+            <p class="listing-subtitle">Consultez les matières et leurs coefficients.</p>
+        </div>
+        <a href="{{ path('app_matiere_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Ajouter une matière
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-journals"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des matières</div>
+            <div class="listing-stat-number">{{ matieres|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des matières</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher une matière..."
+                       data-table="matiereTable" data-empty="matiereNoResults">
+            </div>
+        </div>
+
+        {% if matieres is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr><th>ID</th><th>Nom</th><th>Code</th><th>Coefficient</th><th>Description</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="matiereTable">
+                    {% for matiere in matieres %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ matiere.id }}</td>
+                        <td class="fw-semibold">{{ matiere.nom }}</td>
+                        <td><span class="listing-badge">{{ matiere.code }}</span></td>
+                        <td>{{ matiere.coefficient }}</td>
+                        <td>{{ matiere.description|default('—') }}</td>
+                        <td>
+                            <a href="{{ path('app_matiere_show', {'id': matiere.id}) }}"
+                               class="listing-action listing-view" title="Consulter"><i class="bi bi-eye"></i></a>
+                            <a href="{{ path('app_matiere_edit', {'id': matiere.id}) }}"
+                               class="listing-action listing-edit" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="matiereNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-book"></i><h5>Aucune matière enregistrée</h5>
+            <p>Ajoutez votre première matière.</p>
+            <a href="{{ path('app_matiere_new') }}" class="listing-add-btn d-inline-block mt-2">Ajouter une matière</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

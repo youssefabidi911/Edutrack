@@ -1,0 +1,13 @@
+
+{{ form_start(form, {'attr': {'class': 'edu-form'}}) }}
+
+    {{ form_widget(form) }}
+
+    <div class="edu-form-actions">
+        <button type="submit" class="edu-submit-btn">
+            <i class="bi bi-check-circle"></i>
+            {{ button_label|default("Enregistrer l'inscription") }}
+        </button>
+    </div>
+
+{{ form_end(form) }}

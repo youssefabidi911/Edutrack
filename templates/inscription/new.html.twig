@@ -1,0 +1,36 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle inscription - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_form_page_styles.html.twig' %}
+
+<div class="edu-form-page">
+    <div class="edu-form-heading">
+        <div>
+            <div class="edu-form-eyebrow">
+                <i class="bi bi-mortarboard"></i> Gestion académique
+            </div>
+            <h1>Nouvelle inscription</h1>
+            <p>Enregistrez l'inscription d'un étudiant pour une année universitaire.</p>
+        </div>
+        <a href="{{ path('app_inscription_index') }}" class="edu-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux inscriptions
+        </a>
+    </div>
+
+    <div class="edu-form-card">
+        <div class="edu-form-card-heading">
+            <div class="edu-form-icon"><i class="bi bi-journal-plus"></i></div>
+            <div>
+                <h2>Informations de l'inscription</h2>
+                <p>Complétez les informations ci-dessous.</p>
+            </div>
+        </div>
+
+        {{ include('inscription/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

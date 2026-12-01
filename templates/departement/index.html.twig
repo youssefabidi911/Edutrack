@@ -1,0 +1,73 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Départements - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-building me-2"></i>Gestion des départements</h1>
+            <p class="listing-subtitle">Organisez et consultez les départements de l'établissement.</p>
+        </div>
+        <a href="{{ path('app_departement_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Ajouter un département
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-buildings"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des départements</div>
+            <div class="listing-stat-number">{{ departements|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des départements</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher un département..."
+                       data-table="departementTable" data-empty="departementNoResults">
+            </div>
+        </div>
+
+        {% if departements is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr><th>ID</th><th>Nom</th><th>Description</th><th>Date de création</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="departementTable">
+                    {% for departement in departements %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ departement.id }}</td>
+                        <td class="fw-semibold">{{ departement.nom }}</td>
+                        <td>{{ departement.description|default('—') }}</td>
+                        <td>{{ departement.createdAt ? departement.createdAt|date('d/m/Y') : '—' }}</td>
+                        <td>
+                            <a href="{{ path('app_departement_show', {'id': departement.id}) }}"
+                               class="listing-action listing-view" title="Consulter"><i class="bi bi-eye"></i></a>
+                            <a href="{{ path('app_departement_edit', {'id': departement.id}) }}"
+                               class="listing-action listing-edit" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="departementNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-building"></i><h5>Aucun département enregistré</h5>
+            <p>Commencez par ajouter un département.</p>
+            <a href="{{ path('app_departement_new') }}" class="listing-add-btn d-inline-block mt-2">Ajouter un département</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

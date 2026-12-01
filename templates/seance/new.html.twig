@@ -1,0 +1,36 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle séance - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_form_page_styles.html.twig' %}
+
+<div class="edu-form-page">
+    <div class="edu-form-heading">
+        <div>
+            <div class="edu-form-eyebrow">
+                <i class="bi bi-calendar-event"></i> Organisation pédagogique
+            </div>
+            <h1>Planifier une séance</h1>
+            <p>Créez une nouvelle séance et renseignez ses informations.</p>
+        </div>
+        <a href="{{ path('app_seance_index') }}" class="edu-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux séances
+        </a>
+    </div>
+
+    <div class="edu-form-card">
+        <div class="edu-form-card-heading">
+            <div class="edu-form-icon"><i class="bi bi-clock-history"></i></div>
+            <div>
+                <h2>Informations de la séance</h2>
+                <p>Définissez le type et les horaires de la séance.</p>
+            </div>
+        </div>
+
+        {{ include('seance/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

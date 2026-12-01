@@ -1,0 +1,73 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Séances - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-calendar3 me-2"></i>Gestion des séances</h1>
+            <p class="listing-subtitle">Consultez et organisez les séances pédagogiques.</p>
+        </div>
+        <a href="{{ path('app_seance_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Planifier une séance
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-calendar-week"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des séances</div>
+            <div class="listing-stat-number">{{ seances|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des séances</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher une séance..."
+                       data-table="seanceTable" data-empty="seanceNoResults">
+            </div>
+        </div>
+
+        {% if seances is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr><th>ID</th><th>Date de début</th><th>Date de fin</th><th>Type de séance</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="seanceTable">
+                    {% for seance in seances %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ seance.id }}</td>
+                        <td>{{ seance.dateDebut ? seance.dateDebut|date('d/m/Y H:i') : '—' }}</td>
+                        <td>{{ seance.dateFin ? seance.dateFin|date('d/m/Y H:i') : '—' }}</td>
+                        <td><span class="listing-badge">{{ seance.typeSeance }}</span></td>
+                        <td>
+                            <a href="{{ path('app_seance_show', {'id': seance.id}) }}"
+                               class="listing-action listing-view" title="Consulter"><i class="bi bi-eye"></i></a>
+                            <a href="{{ path('app_seance_edit', {'id': seance.id}) }}"
+                               class="listing-action listing-edit" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="seanceNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-calendar3"></i><h5>Aucune séance planifiée</h5>
+            <p>Planifiez votre première séance pédagogique.</p>
+            <a href="{{ path('app_seance_new') }}" class="listing-add-btn d-inline-block mt-2">Planifier une séance</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

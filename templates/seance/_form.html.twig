@@ -1,0 +1,13 @@
+
+{{ form_start(form, {'attr': {'class': 'edu-form'}}) }}
+
+    {{ form_widget(form) }}
+
+    <div class="edu-form-actions">
+        <button type="submit" class="edu-submit-btn">
+            <i class="bi bi-calendar-plus"></i>
+            {{ button_label|default("Planifier la séance") }}
+        </button>
+    </div>
+
+{{ form_end(form) }}

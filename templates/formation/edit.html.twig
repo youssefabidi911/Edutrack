@@ -1,0 +1,46 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une formation - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_edit_page_styles.html.twig' %}
+
+<div class="edu-edit-page">
+    <div class="edu-edit-heading">
+        <div>
+            <div class="edu-edit-eyebrow">
+                <i class="bi bi-mortarboard"></i> Offre de formation
+            </div>
+            <h1>Modifier une formation</h1>
+            <p>Actualisez les informations de cette formation académique.</p>
+        </div>
+
+        <a href="{{ path('app_formation_index') }}" class="edu-edit-back">
+            <i class="bi bi-arrow-left"></i> Retour aux formations
+        </a>
+    </div>
+
+    <div class="edu-edit-card">
+        <div class="edu-edit-card-header">
+            <div class="edu-edit-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+                <h2>Informations de la formation</h2>
+                <p>Modifiez le nom, le niveau ou les autres informations.</p>
+            </div>
+        </div>
+
+        {{ include('formation/_form.html.twig', {
+            'button_label': 'Enregistrer les modifications'
+        }) }}
+    </div>
+
+    <div class="edu-delete-card">
+        <div>
+            <h3><i class="bi bi-exclamation-triangle me-1"></i> Zone de suppression</h3>
+            <p>Vérifiez les étudiants et les matières associés avant suppression.</p>
+        </div>
+        {{ include('formation/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

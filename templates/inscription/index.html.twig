@@ -1,0 +1,73 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Inscriptions - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-clipboard-check me-2"></i>Gestion des inscriptions</h1>
+            <p class="listing-subtitle">Suivez les inscriptions universitaires des étudiants.</p>
+        </div>
+        <a href="{{ path('app_inscription_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Nouvelle inscription
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-clipboard-data"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des inscriptions</div>
+            <div class="listing-stat-number">{{ inscriptions|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des inscriptions</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher une inscription..."
+                       data-table="inscriptionTable" data-empty="inscriptionNoResults">
+            </div>
+        </div>
+
+        {% if inscriptions is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr><th>ID</th><th>Année universitaire</th><th>Date d'inscription</th><th>Statut</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="inscriptionTable">
+                    {% for inscription in inscriptions %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ inscription.id }}</td>
+                        <td class="fw-semibold">{{ inscription.anneeUniv }}</td>
+                        <td>{{ inscription.dateInscri ? inscription.dateInscri|date('d/m/Y') : '—' }}</td>
+                        <td><span class="listing-badge">{{ inscription.status }}</span></td>
+                        <td>
+                            <a href="{{ path('app_inscription_show', {'id': inscription.id}) }}"
+                               class="listing-action listing-view" title="Consulter"><i class="bi bi-eye"></i></a>
+                            <a href="{{ path('app_inscription_edit', {'id': inscription.id}) }}"
+                               class="listing-action listing-edit" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="inscriptionNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-clipboard-check"></i><h5>Aucune inscription enregistrée</h5>
+            <p>Créez une nouvelle inscription pour commencer.</p>
+            <a href="{{ path('app_inscription_new') }}" class="listing-add-btn d-inline-block mt-2">Nouvelle inscription</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

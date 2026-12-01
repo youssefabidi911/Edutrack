@@ -1,0 +1,82 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des étudiants - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_index_listing_styles.html.twig' %}
+
+<div class="listing-page">
+    <div class="listing-header">
+        <div>
+            <h1 class="listing-title"><i class="bi bi-people me-2"></i>Gestion des étudiants</h1>
+            <p class="listing-subtitle">Consultez et gérez les dossiers des étudiants inscrits.</p>
+        </div>
+        <a href="{{ path('app_etudiant_new') }}" class="listing-add-btn">
+            <i class="bi bi-plus-lg me-2"></i>Ajouter un étudiant
+        </a>
+    </div>
+
+    <div class="listing-stat">
+        <div class="listing-stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+            <div class="listing-stat-label">Total des étudiants</div>
+            <div class="listing-stat-number">{{ etudiants|length }}</div>
+        </div>
+    </div>
+
+    <div class="listing-card">
+        <div class="listing-card-header">
+            <h5><i class="bi bi-list-ul me-2"></i>Liste des étudiants</h5>
+            <div class="listing-search">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher un étudiant..."
+                       data-table="etudiantTable" data-empty="etudiantNoResults">
+            </div>
+        </div>
+
+        {% if etudiants is not empty %}
+        <div class="table-responsive">
+            <table class="table listing-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Matricule</th><th>Étudiant</th>
+                        <th>Email</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="etudiantTable">
+                    {% for etudiant in etudiants %}
+                    <tr data-search-row>
+                        <td class="listing-id">#{{ etudiant.id }}</td>
+                        <td><span class="listing-badge">{{ etudiant.matricule }}</span></td>
+                        <td class="fw-semibold">{{ etudiant.nom }} {{ etudiant.prenom }}</td>
+                        <td><i class="bi bi-envelope me-2 text-muted"></i>{{ etudiant.email }}</td>
+                        <td>
+                            <a href="{{ path('app_etudiant_show', {'id': etudiant.id}) }}"
+                               class="listing-action listing-view" title="Consulter">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}"
+                               class="listing-action listing-edit" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div id="etudiantNoResults" class="listing-empty">
+            <i class="bi bi-search"></i><h5>Aucun résultat trouvé</h5>
+            <p>Essayez avec un autre terme de recherche.</p>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+            <i class="bi bi-people"></i><h5>Aucun étudiant enregistré</h5>
+            <p>Ajoutez votre premier étudiant pour commencer.</p>
+            <a href="{{ path('app_etudiant_new') }}" class="listing-add-btn d-inline-block mt-2">Ajouter un étudiant</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

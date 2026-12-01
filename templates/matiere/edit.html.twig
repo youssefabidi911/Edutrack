@@ -1,0 +1,46 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une matière - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_edit_page_styles.html.twig' %}
+
+<div class="edu-edit-page">
+    <div class="edu-edit-heading">
+        <div>
+            <div class="edu-edit-eyebrow">
+                <i class="bi bi-book"></i> Gestion pédagogique
+            </div>
+            <h1>Modifier une matière</h1>
+            <p>Actualisez les informations de cette matière.</p>
+        </div>
+
+        <a href="{{ path('app_matiere_index') }}" class="edu-edit-back">
+            <i class="bi bi-arrow-left"></i> Retour aux matières
+        </a>
+    </div>
+
+    <div class="edu-edit-card">
+        <div class="edu-edit-card-header">
+            <div class="edu-edit-icon"><i class="bi bi-journal-bookmark"></i></div>
+            <div>
+                <h2>Informations de la matière</h2>
+                <p>Modifiez le nom, le code, le coefficient ou la description.</p>
+            </div>
+        </div>
+
+        {{ include('matiere/_form.html.twig', {
+            'button_label': 'Enregistrer les modifications'
+        }) }}
+    </div>
+
+    <div class="edu-delete-card">
+        <div>
+            <h3><i class="bi bi-exclamation-triangle me-1"></i> Zone de suppression</h3>
+            <p>Vérifiez les dépendances avant de supprimer cette matière.</p>
+        </div>
+        {{ include('matiere/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - EduTrack{% endblock %}
+
+{% block body %}
+
+<div class="mb-4">
+    <h1 class="page-title">Tableau de bord</h1>
+    <p class="breadcrumb-text">
+        Bienvenue dans votre espace administrateur.
+        Gérez les étudiants et l'ensemble des activités académiques.
+    </p>
+</div>
+
+{# STATISTIQUES #}
+<div class="row g-4 mb-4">
+
+    {% set statistics = [
+        { label: 'Étudiants', value: stats.etudiants, icon: 'bi-people-fill', color: '#2c648c' },
+        { label: 'Enseignants', value: stats.enseignants, icon: 'bi-person-workspace', color: '#159a91' },
+        { label: 'Formations', value: stats.formations, icon: 'bi-mortarboard-fill', color: '#805ad5' },
+        { label: 'Départements', value: stats.departements, icon: 'bi-building', color: '#d69e2e' },
+        { label: 'Matières', value: stats.matieres, icon: 'bi-book-fill', color: '#3182ce' },
+        { label: 'Inscriptions', value: stats.inscriptions, icon: 'bi-clipboard-check-fill', color: '#38a169' },
+        { label: 'Notes', value: stats.notes, icon: 'bi-journal-check', color: '#dd6b20' },
+        { label: 'Absences', value: stats.absences, icon: 'bi-calendar-x-fill', color: '#e53e3e' },
+        { label: 'Séances', value: stats.seances, icon: 'bi-calendar-event-fill', color: '#667eea' },
+        { label: 'Salles', value: stats.salles, icon: 'bi-door-open-fill', color: '#718096' }
+    ] %}
+
+    {% for item in statistics %}
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-2">{{ item.label }}</p>
+                        <h2 class="mb-0 fw-bold">{{ item.value }}</h2>
+                    </div>
+                    <div class="rounded-3 p-3"
+                         style="background-color: {{ item.color }}18; color: {{ item.color }};">
+                        <i class="bi {{ item.icon }} fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+</div>
+
+{# ACCÈS RAPIDE #}
+<div class="content-card mt-4">
+    <div class="mb-4">
+        <h4 class="fw-bold">
+            <i class="bi bi-lightning-charge-fill me-2"></i>
+            Accès rapide
+        </h4>
+        <p class="text-muted mb-0">
+            Accédez rapidement aux différentes fonctionnalités de gestion.
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        {% set modules = [
+            { label: 'Étudiants', route: 'app_etudiant_index', icon: 'bi-people-fill' },
+            { label: 'Enseignants', route: 'app_enseignant_index', icon: 'bi-person-workspace' },
+            { label: 'Formations', route: 'app_formation_index', icon: 'bi-mortarboard-fill' },
+            { label: 'Départements', route: 'app_departement_index', icon: 'bi-building' },
+            { label: 'Matières', route: 'app_matiere_index', icon: 'bi-book-fill' },
+            { label: 'Inscriptions', route: 'app_inscription_index', icon: 'bi-clipboard-check' },
+            { label: 'Notes', route: 'app_note_index', icon: 'bi-journal-check' },
+            { label: 'Absences', route: 'app_absence_index', icon: 'bi-calendar-x' },
+            { label: 'Séances', route: 'app_seance_index', icon: 'bi-calendar-event' },
+            { label: 'Salles', route: 'app_salle_index', icon: 'bi-door-open' }
+        ] %}
+
+        {% for module in modules %}
+            <div class="col-xl-3 col-md-4 col-sm-6">
+                <a href="{{ path(module.route) }}"
+                   class="btn btn-light border w-100 py-3 text-start">
+                    <i class="bi {{ module.icon }} me-2"></i>
+                    {{ module.label }}
+                    <i class="bi bi-arrow-right float-end"></i>
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

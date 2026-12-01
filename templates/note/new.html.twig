@@ -1,0 +1,36 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle note - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_form_page_styles.html.twig' %}
+
+<div class="edu-form-page">
+    <div class="edu-form-heading">
+        <div>
+            <div class="edu-form-eyebrow">
+                <i class="bi bi-clipboard-data"></i> Suivi pédagogique
+            </div>
+            <h1>Ajouter une note</h1>
+            <p>Enregistrez une évaluation et attribuez une note à un étudiant.</p>
+        </div>
+        <a href="{{ path('app_note_index') }}" class="edu-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux notes
+        </a>
+    </div>
+
+    <div class="edu-form-card">
+        <div class="edu-form-card-heading">
+            <div class="edu-form-icon"><i class="bi bi-pencil-square"></i></div>
+            <div>
+                <h2>Informations de l'évaluation</h2>
+                <p>Renseignez les détails de la note à enregistrer.</p>
+            </div>
+        </div>
+
+        {{ include('note/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

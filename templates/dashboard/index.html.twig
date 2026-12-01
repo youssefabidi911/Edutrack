@@ -1,0 +1,273 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - EduTrack{% endblock %}
+
+{% block body %}
+
+<div class="mb-4">
+    <h1 class="page-title">Tableau de bord</h1>
+    <p class="breadcrumb-text">
+        Bienvenue dans votre espace de gestion académique.
+        Voici un aperçu de votre établissement.
+    </p>
+</div>
+
+{# Première ligne : statistiques principales #}
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Total étudiants</h6>
+                    <h2>{{ stats.etudiants }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+            <small class="text-success">Étudiants enregistrés</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Enseignants</h6>
+                    <h2>{{ stats.enseignants }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+            </div>
+            <small class="text-success">Personnel académique</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Formations</h6>
+                    <h2>{{ stats.formations }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+            </div>
+            <small class="text-success">Programmes disponibles</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Départements</h6>
+                    <h2>{{ stats.departements }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+            <small class="text-success">Organisation universitaire</small>
+        </div>
+    </div>
+
+</div>
+
+{# Deuxième ligne : statistiques académiques #}
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Matières</h6>
+                    <h2>{{ stats.matieres }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+            <small class="text-success">Matières disponibles</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Inscriptions</h6>
+                    <h2>{{ stats.inscriptions }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+            </div>
+            <small class="text-success">Inscriptions enregistrées</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Notes</h6>
+                    <h2>{{ stats.notes }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+            </div>
+            <small class="text-success">Évaluations enregistrées</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Absences</h6>
+                    <h2>{{ stats.absences }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-calendar-x"></i>
+                </div>
+            </div>
+            <small class="text-success">Absences enregistrées</small>
+        </div>
+    </div>
+
+</div>
+
+{# Troisième ligne : ressources #}
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Séances</h6>
+                    <h2>{{ stats.seances }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+            </div>
+            <small class="text-success">Séances planifiées</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6>Salles</h6>
+                    <h2>{{ stats.salles }}</h2>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-door-open"></i>
+                </div>
+            </div>
+            <small class="text-success">Salles enregistrées</small>
+        </div>
+    </div>
+
+</div>
+
+{# Accès rapide #}
+<div class="content-card">
+    <h4 class="mb-4">
+        <i class="bi bi-lightning-charge me-2"></i>
+        Accès rapide
+    </h4>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <a href="{{ path('app_etudiant_index') }}"
+               class="btn btn-primary w-100">
+                <i class="bi bi-people me-2"></i>
+                Gérer les étudiants
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_enseignant_index') }}"
+               class="btn btn-outline-primary w-100">
+                <i class="bi bi-person-workspace me-2"></i>
+                Gérer les enseignants
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_formation_index') }}"
+               class="btn btn-success w-100">
+                <i class="bi bi-mortarboard me-2"></i>
+                Gérer les formations
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_departement_index') }}"
+               class="btn btn-outline-primary w-100">
+                <i class="bi bi-building me-2"></i>
+                Gérer les départements
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_matiere_index') }}"
+               class="btn btn-outline-success w-100">
+                <i class="bi bi-book me-2"></i>
+                Gérer les matières
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_inscription_index') }}"
+               class="btn btn-outline-primary w-100">
+                <i class="bi bi-journal-check me-2"></i>
+                Gérer les inscriptions
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_note_index') }}"
+               class="btn btn-outline-success w-100">
+                <i class="bi bi-clipboard-data me-2"></i>
+                Gérer les notes
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_absence_index') }}"
+               class="btn btn-outline-primary w-100">
+                <i class="bi bi-calendar-x me-2"></i>
+                Gérer les absences
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_seance_index') }}"
+               class="btn btn-outline-success w-100">
+                <i class="bi bi-calendar-event me-2"></i>
+                Gérer les séances
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ path('app_salle_index') }}"
+               class="btn btn-outline-primary w-100">
+                <i class="bi bi-door-open me-2"></i>
+                Gérer les salles
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

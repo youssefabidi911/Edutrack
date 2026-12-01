@@ -1,0 +1,312 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une salle - EduTrack{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .salle-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding-bottom: 40px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .page-title {
+        color: #17324f;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .breadcrumb-text {
+        color: #8291a3;
+        margin: 0;
+    }
+
+    .back-button {
+        border-radius: 9px;
+        padding: 10px 17px;
+        font-weight: 500;
+    }
+
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        border: 1px solid #e9eef3;
+        box-shadow: 0 5px 20px rgba(23, 50, 79, .06);
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .form-card-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #edf0f4;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .section-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 11px;
+        background: #e9f5f5;
+        color: #159a91;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 21px;
+    }
+
+    .form-card-header h5 {
+        color: #17324f;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .form-card-header small {
+        color: #8a97a6;
+    }
+
+    .form-card-body {
+        padding: 25px;
+    }
+
+    .form-card .form-label {
+        color: #34495e;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-card .form-control,
+    .form-card .form-select {
+        min-height: 45px;
+        border: 1px solid #dce4eb;
+        border-radius: 8px;
+        padding: 10px 13px;
+        font-size: 14px;
+        box-shadow: none;
+    }
+
+    .form-card .form-control:focus,
+    .form-card .form-select:focus {
+        border-color: #159a91;
+        box-shadow: 0 0 0 3px rgba(21, 154, 145, .10);
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 20px 25px;
+        border-top: 1px solid #edf0f4;
+        background: #fafbfd;
+    }
+
+    .btn-save {
+        background: #159a91;
+        border: none;
+        color: white;
+        padding: 11px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-save:hover {
+        background: #117c75;
+        color: white;
+    }
+
+    .required-note {
+        font-size: 12px;
+        color: #8996a5;
+    }
+
+    @media (max-width: 576px) {
+        .form-card-body {
+            padding: 18px;
+        }
+
+        .form-actions {
+            padding: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="salle-page">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">
+                <i class="bi bi-door-open me-2"></i>
+                Ajouter une salle
+            </h1>
+
+            <p class="breadcrumb-text">
+                Dashboard / Salles / Ajouter
+            </p>
+        </div>
+
+        <a href="{{ path('app_salle_index') }}"
+           class="btn btn-outline-secondary back-button">
+            <i class="bi bi-arrow-left me-2"></i>
+            Retour à la liste
+        </a>
+    </div>
+
+    {{ form_start(form) }}
+
+    {% if not form.vars.valid %}
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Veuillez vérifier les informations saisies.
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
+
+    {# Room information #}
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div class="section-icon">
+                <i class="bi bi-building"></i>
+            </div>
+
+            <div>
+                <h5>Informations générales</h5>
+                <small>Nom, type et localisation de la salle</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+                {% for child in form %}
+                    {% if child.vars.name != '_token'
+                        and child.vars.name != 'capacite'
+                        and child.vars.name != 'disponible' %}
+
+                        <div class="col-md-6">
+                            {{ form_row(child, {
+                                attr: {
+                                    class: child.vars.block_prefixes is defined
+                                        and 'choice' in child.vars.block_prefixes
+                                        ? 'form-select'
+                                        : 'form-control'
+                                }
+                            }) }}
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </div>
+
+    {# Capacity and availability #}
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div class="section-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <h5>Capacité et disponibilité</h5>
+                <small>Nombre de places et état de la salle</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+                {% if form.capacite is defined %}
+                    <div class="col-md-6">
+                        {{ form_row(form.capacite, {
+                            label: 'Capacité maximale',
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Ex : 30',
+                                min: 1
+                            }
+                        }) }}
+                    </div>
+                {% endif %}
+
+                {% if form.disponible is defined %}
+                    <div class="col-md-6">
+                        <label class="form-label d-block">
+                            Disponibilité
+                        </label>
+
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="form-check form-switch">
+                                {{ form_widget(form.disponible, {
+                                    attr: {
+                                        class: 'form-check-input'
+                                    }
+                                }) }}
+
+                                {{ form_label(form.disponible, 'Salle disponible', {
+                                    label_attr: {
+                                        class: 'form-check-label fw-semibold'
+                                    }
+                                }) }}
+                            </div>
+
+                            <small class="text-muted">
+                                Indique si cette salle peut être utilisée pour planifier des séances.
+                            </small>
+                        </div>
+
+                        {{ form_errors(form.disponible) }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ path('app_salle_index') }}"
+               class="btn btn-outline-secondary px-4">
+                Annuler
+            </a>
+
+            <button type="submit" class="btn btn-save">
+                <i class="bi bi-check-circle me-2"></i>
+                Enregistrer la salle
+            </button>
+
+        </div>
+
+    </div>
+
+    {{ form_end(form) }}
+
+    <p class="required-note">
+        <i class="bi bi-info-circle me-1"></i>
+        Les champs obligatoires doivent être remplis avant l'enregistrement.
+    </p>
+
+</div>
+
+{% endblock %}

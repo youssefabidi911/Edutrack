@@ -1,0 +1,36 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle absence - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_form_page_styles.html.twig' %}
+
+<div class="edu-form-page">
+    <div class="edu-form-heading">
+        <div>
+            <div class="edu-form-eyebrow">
+                <i class="bi bi-calendar-check"></i> Suivi des étudiants
+            </div>
+            <h1>Enregistrer une absence</h1>
+            <p>Ajoutez une absence et indiquez si elle est justifiée.</p>
+        </div>
+        <a href="{{ path('app_absence_index') }}" class="edu-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux absences
+        </a>
+    </div>
+
+    <div class="edu-form-card">
+        <div class="edu-form-card-heading">
+            <div class="edu-form-icon"><i class="bi bi-calendar-x"></i></div>
+            <div>
+                <h2>Informations de l'absence</h2>
+                <p>Complétez les informations concernant l'étudiant absent.</p>
+            </div>
+        </div>
+
+        {{ include('absence/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

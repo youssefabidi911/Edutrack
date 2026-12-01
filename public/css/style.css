@@ -1,0 +1,363 @@
+
+/* =====================================
+   EDUTRACK - GLOBAL DESIGN
+===================================== */
+
+:root {
+    --primary: #17324f;
+    --primary-light: #244b70;
+    --secondary: #159a91;
+    --secondary-light: #e5f5f3;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #26384a;
+    --muted: #8291a3;
+    --border: #e5eaf0;
+    --danger: #dc3545;
+    --warning: #f0ad4e;
+    --success: #198754;
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(23, 50, 79, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--primary);
+    color: white;
+    padding: 25px 15px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    font-size: 25px;
+    font-weight: 800;
+    padding: 5px 15px 30px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand span {
+    color: #36c4b5;
+}
+
+.sidebar-title {
+    color: #9db1c5;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d5e0eb;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--secondary);
+    color: white;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 250px;
+    padding: 25px 30px;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: var(--white);
+    padding: 17px 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.breadcrumb-text {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
+
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h6 {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0 0;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--secondary-light);
+    color: var(--secondary);
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+/* =====================================
+   CONTENT CARDS
+===================================== */
+
+.content-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.content-card h4 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+.table-container {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    min-width: 600px;
+}
+
+.table thead th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.btn-success {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-success:hover {
+    background: #107e77;
+    border-color: #107e77;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 850px;
+}
+
+.form-label {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(21, 154, 145, 0.12);
+}
+
+/* =====================================
+   BADGES
+===================================== */
+
+.badge-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--secondary-light);
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =====================================
+   ACTIONS
+===================================== */
+
+.action-buttons {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.action-buttons .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .sidebar-brand {
+        font-size: 15px;
+        padding: 10px 5px 25px;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 13px 5px;
+        font-size: 0;
+    }
+
+    .sidebar a .nav-text {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 20px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+}

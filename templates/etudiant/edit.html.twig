@@ -1,0 +1,46 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un étudiant - EduTrack{% endblock %}
+
+{% block body %}
+{% include 'partials/_edit_page_styles.html.twig' %}
+
+<div class="edu-edit-page">
+    <div class="edu-edit-heading">
+        <div>
+            <div class="edu-edit-eyebrow">
+                <i class="bi bi-people"></i> Gestion académique
+            </div>
+            <h1>Modifier un étudiant</h1>
+            <p>Actualisez les informations personnelles et académiques de l'étudiant.</p>
+        </div>
+
+        <a href="{{ path('app_etudiant_index') }}" class="edu-edit-back">
+            <i class="bi bi-arrow-left"></i> Retour aux étudiants
+        </a>
+    </div>
+
+    <div class="edu-edit-card">
+        <div class="edu-edit-card-header">
+            <div class="edu-edit-icon"><i class="bi bi-person-gear"></i></div>
+            <div>
+                <h2>Informations de l'étudiant</h2>
+                <p>Modifiez les champs nécessaires puis enregistrez.</p>
+            </div>
+        </div>
+
+        {{ include('etudiant/_form.html.twig', {
+            'button_label': 'Enregistrer les modifications'
+        }) }}
+    </div>
+
+    <div class="edu-delete-card">
+        <div>
+            <h3><i class="bi bi-exclamation-triangle me-1"></i> Zone de suppression</h3>
+            <p>La suppression de cet étudiant peut être définitive.</p>
+        </div>
+        {{ include('etudiant/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}
